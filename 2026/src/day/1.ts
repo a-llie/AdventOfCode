@@ -1,8 +1,7 @@
 import { readFileSync } from 'fs';
 
 
-const data = readFileSync('src/assets/1.txt', 'utf8').split("\n");
-
+const data = readFileSync(process.argv[2], 'utf8').split(/\r\n|\r|\n/g);
 
 const map: { [key: string]: number } = {};
 
@@ -26,5 +25,3 @@ const tuplesLen = tuples.length;
 
 const result2 = Number(tuples[tuplesLen - 3][0]) * Number(tuples[tuplesLen - 2][0]) * Number(tuples[tuplesLen - 1][0]);
 console.log(result2);
-
-console.log(tuples.slice(tuplesLen - 3, tuplesLen));

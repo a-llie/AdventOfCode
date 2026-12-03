@@ -1,5 +1,8 @@
 {
   "compilerOptions": {
+    "types": [
+      "node"
+    ],
     "module": "ESNext",
     "target": "ESNext",
     "moduleResolution": "node",
@@ -13,9 +16,11 @@
     "rootDir": "./src",
   },
   "include": [
-    "src/**/*.ts", "src/**/*.txt"
+    "src/**/*.ts",
+    "src/**/*.txt"
   ],
   "exclude": [
-    "node_modules", "src/template.ts"
+    "node_modules",
+    "src/template.ts"
   ]
 }

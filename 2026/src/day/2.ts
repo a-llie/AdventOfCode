@@ -9,7 +9,7 @@ const wayMap: { [key: string]: number } = {
     'v': 6
 };
 
-const data = readFileSync('3.txt', 'utf8').split("\n").map((x) => x.trim()).toString();
+const data = readFileSync(process.argv[2], 'utf8').split("\n").map((x) => x.trim()).toString();
 
 function distanceTo(currPos: string, dest: string) {
     if (currPos === dest) {

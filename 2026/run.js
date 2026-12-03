@@ -9,4 +9,4 @@ if (!file) {
 }
 
 emptyDirSync('dist');
-execSync(`tsx src/day/${file}.ts`, { stdio: 'inherit' });
+execSync(`tsx src/day/${file}.ts src/assets/${file}.txt`, { stdio: 'inherit' });
