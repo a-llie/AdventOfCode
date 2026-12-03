@@ -1,68 +1,58 @@
 import { readFileSync } from 'fs';
 
-
-function findKs(startRange: string, endRange: string) {
-    // start range is 3 digits, end range is 4 digits
-
-    if (startRange.length > endRange.length) {
-        return [];
-    }
-
-    const ks = []
-    if (startRange.length % 2 == 0) {
-        ks.push(startRange.length / 2);
-    } else if (startRange.length < endRange.length) {
-        ks.push((startRange.length + 1) / 2);
-    }
-
-    if (startRange.length === endRange.length || startRange.length + 1 === endRange.length) {
-        return ks;
-    }
-
-    if (endRange.length % 2 == 0) {
-        ks.push(endRange.length);
-    } else {
-        ks.push(endRange.length - 1);
-    }
-    return ks;
-}
-
-
-function findPossibleNumbers(startRange: string, endRange: string, k: number) {
-    while (startRange.length % 2 == 1) {
-        startRange = (Number(startRange) + 1).toString();
-    }
-
-    while (endRange.length % 2 == 1) {
-        endRange = (Number(endRange) - 1).toString();
-    }
-    const divider = (Math.pow(10, k) + 1);
-
-    const range1 = Number(startRange) / divider;
-    const range2 = Number(endRange) / divider;
-
-
-    console.log(range1, range2);
-
-
-
-    const possibleNumbers = [];
-
-    for (let i = Math.ceil(range1); i <= Math.floor(range2); i++) {
-        possibleNumbers.push(i * divider);
-    }
-
-    return possibleNumbers;
-
+const wayMap: { [key: string]: number } = {
+    'r': 1,
+    'o': 2,
+    'y': 3,
+    'g': 4,
+    'b': 5,
+    'v': 6
 };
 
-const data = readFileSync('2.txt', 'utf8').split(",").map((x) => x.split('-'));
-const culprits = [];
-for (const d of data) {
-    const ks = findKs(d[0], d[1]);
+const data = readFileSync('3.txt', 'utf8').split("\n").map((x) => x.trim()).toString();
 
-    culprits.push(...ks.flatMap(k => findPossibleNumbers(d[0], d[1], k)));
-    console.log(d[0], d[1], ks, ks.flatMap(k => findPossibleNumbers(d[0], d[1], k)));
+function distanceTo(currPos: string, dest: string) {
+    if (currPos === dest) {
+        return 6;
+    } else if (wayMap[currPos] > wayMap[dest]) {
+        return 6 + (wayMap[dest]) - wayMap[currPos];
+    }
+    else {
+        return (wayMap[dest] - wayMap[currPos]);
+    }
+};
+
+function p1(data: string) {
+    let currPos = 'r';
+    let movement = 0;
+
+    for (const dest of data) {
+        movement += distanceTo(currPos, dest);
+        currPos = dest;
+    }
+
+    return movement;
 }
 
-console.log(culprits.reduce((acc, val) => acc + Number(val), 0));
+function p2() {
+    let path = data;
+    let order = 'roygbv';
+    let constructedPath = '';
+
+    let currPos = 'r';
+    let mostEfficientMove = order[0];
+
+    while (path.length > 0) {
+        if (path.indexOf(mostEfficientMove) !== -1) {
+            constructedPath += mostEfficientMove;
+            path = path.replace(mostEfficientMove, '');
+            currPos = mostEfficientMove;
+        } else {
+            mostEfficientMove = order[order.indexOf(mostEfficientMove) - 1] || order[order.length - 1];
+        }
+    }
+    return p1(constructedPath);
+}
+
+console.log(p1(data));
+console.log(p2());
