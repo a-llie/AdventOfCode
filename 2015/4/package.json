@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "hashlib": "^1.0.1",
+    "hashlib2": "^1.0.3",
+    "shark-hashlib": "^1.0.0"
+  }
+}
